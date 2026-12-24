@@ -5,166 +5,147 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="referrer" content="no-referrer">
     <title>站点主控 · 已售站点台账</title>
-    <style>
+        <style>
         :root {
-            --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
-            --primary: #2f6fed;
-            --primary-dark: #1f5bd0;
-            --text: #1b2a44;
-            --text-2: #5a6b85;
-            --text-3: #8a99ad;
-            --glass: rgba(255, 255, 255, 0.72);
-            --glass-strong: rgba(255, 255, 255, 0.92);
-            --glass-border: rgba(255, 255, 255, 0.75);
-            --stroke: rgba(24, 38, 68, 0.09);
-            --shadow: 0 16px 40px rgba(24, 38, 68, 0.09), 0 2px 6px rgba(24, 38, 68, 0.04);
-            --shadow-sm: 0 4px 14px rgba(24, 38, 68, 0.06);
-            --radius: 20px;
-            --radius-sm: 14px;
-            --danger: #b42318;
+            --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            --bg: #f4f5f7;
+            --surface: #ffffff;
+            --line: #e4e7ec;
+            --line-2: #d3d8e0;
+            --text: #1f2329;
+            --text-2: #59616d;
+            --text-3: #8b929d;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-soft: #eef4ff;
+            --danger: #c0392b;
             --warn: #b45309;
             --ok: #0b6b3d;
+            --radius: 10px;
+            --radius-sm: 7px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html, body { min-height: 100%; }
         body {
             font-family: var(--font);
             color: var(--text);
-            background:
-                radial-gradient(900px 500px at 8% -5%, rgba(47, 111, 237, 0.16), transparent 60%),
-                radial-gradient(800px 500px at 100% 0%, rgba(125, 92, 255, 0.10), transparent 55%),
-                linear-gradient(165deg, #edf3fc 0%, #f7fafd 45%, #e9f0fa 100%);
+            background: var(--bg);
             min-height: 100vh;
+            font-size: 14px;
+            line-height: 1.45;
             -webkit-font-smoothing: antialiased;
             padding: 0 0 40px;
         }
-        button, input, select { font-family: var(--font); }
+        button, input, select { font-family: inherit; }
         .hidden { display: none !important; }
 
         /* ===== 登录页 ===== */
         .login-overlay {
             position: fixed; inset: 0; z-index: 2000;
             display: flex; align-items: center; justify-content: center; padding: 20px;
-            background: linear-gradient(160deg, #eaf1fb 0%, #f7f9fd 50%, #e8eff9 100%);
+            background: var(--bg);
         }
         .login-card {
-            width: 100%; max-width: 380px; text-align: center;
-            background: var(--glass-strong); border: 1px solid var(--glass-border);
-            border-radius: 26px; padding: 36px 28px 30px;
-            box-shadow: 0 28px 70px rgba(24, 38, 68, 0.16), inset 0 1px 0 #fff;
-            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            width: 100%; max-width: 360px;
+            background: var(--surface); border: 1px solid var(--line);
+            border-radius: 10px; padding: 30px 28px 26px;
+            box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
         }
-        .login-icon {
-            width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 20px;
-            display: flex; align-items: center; justify-content: center; font-size: 30px;
-            background: linear-gradient(160deg, rgba(47, 111, 237, 0.16), rgba(47, 111, 237, 0.06));
-            border: 1px solid rgba(47, 111, 237, 0.18);
-            box-shadow: inset 0 1px 0 #fff;
-        }
-        .login-card h1 { font-size: 23px; letter-spacing: -0.3px; margin-bottom: 4px; }
+        .login-card h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
         .login-sub { font-size: 12.5px; color: var(--text-3); margin-bottom: 22px; }
         .login-card input {
-            width: 100%; height: 48px; padding: 0 16px; margin-bottom: 12px;
-            border-radius: 14px; border: 1px solid var(--stroke); background: rgba(255, 255, 255, 0.82);
-            font-size: 15px; color: var(--text); outline: none; text-align: center; letter-spacing: 2px;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%; height: 42px; padding: 0 12px; margin-bottom: 12px;
+            border-radius: 7px; border: 1px solid var(--line-2); background: #fff;
+            font-size: 14px; color: var(--text); outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
-        .login-card input:focus { border-color: rgba(47, 111, 237, 0.55); box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.12); background: #fff; }
-        .login-error { min-height: 20px; margin-top: 10px; font-size: 12.5px; color: var(--danger); font-weight: 600; }
+        .login-card input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+        .login-error { min-height: 18px; margin-top: 8px; font-size: 12.5px; color: var(--danger); }
 
-        /* ===== 通用按钮 ===== */
+        /* ===== 按钮 ===== */
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-            height: 38px; padding: 0 15px; border-radius: 12px; font-size: 13px; font-weight: 600;
-            border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease;
+            height: 36px; padding: 0 14px; border-radius: 7px; font-size: 13px; font-weight: 500;
+            border: 1px solid transparent; cursor: pointer;
             white-space: nowrap; -webkit-tap-highlight-color: transparent;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
         }
         .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-        .btn-primary {
-            color: #fff; background: linear-gradient(180deg, #4b83f2 0%, #2f6fed 55%, #285fd6 100%);
-            box-shadow: 0 6px 16px rgba(47, 111, 237, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-        }
-        .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 9px 20px rgba(47, 111, 237, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
-        .btn-ghost {
-            color: var(--text-2); background: rgba(255, 255, 255, 0.62); border-color: var(--stroke);
-            box-shadow: inset 0 1px 0 #fff;
-        }
-        .btn-ghost:hover { color: var(--primary); border-color: rgba(47, 111, 237, 0.3); background: #fff; }
-        .btn-danger-ghost { color: var(--danger); background: rgba(180, 35, 24, 0.06); border-color: rgba(180, 35, 24, 0.18); }
-        .btn-danger-ghost:hover { background: rgba(180, 35, 24, 0.11); }
-        .btn-block { width: 100%; height: 46px; border-radius: 14px; font-size: 14.5px; }
-        .btn-sm { height: 32px; padding: 0 11px; font-size: 12px; border-radius: 10px; }
+        .btn-primary { color: #fff; background: var(--primary); border-color: var(--primary); }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+        .btn-ghost { color: var(--text); background: #fff; border-color: var(--line-2); }
+        .btn-ghost:hover:not(:disabled) { background: #f6f7f9; border-color: #b9c0ca; }
+        .btn-danger-ghost { color: var(--danger); background: #fff; border-color: #e6c6c2; }
+        .btn-danger-ghost:hover:not(:disabled) { background: #fdf3f2; border-color: #d9a7a1; }
+        .btn-block { width: 100%; height: 42px; font-size: 14px; }
+        .btn-sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 6px; }
 
-        /* ===== 主体布局 ===== */
-        .app { max-width: 1120px; margin: 0 auto; padding: 26px 20px 0; }
-        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
-        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .brand-icon {
-            width: 46px; height: 46px; border-radius: 15px; flex: 0 0 auto;
-            display: flex; align-items: center; justify-content: center; font-size: 23px;
-            background: linear-gradient(160deg, rgba(47, 111, 237, 0.18), rgba(47, 111, 237, 0.06));
-            border: 1px solid rgba(47, 111, 237, 0.20); box-shadow: inset 0 1px 0 #fff, var(--shadow-sm);
+        /* ===== 布局 ===== */
+        .app { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+            margin: 0 -20px 20px; padding: 15px 20px;
+            background: var(--surface); border-bottom: 1px solid var(--line);
         }
-        .brand h1 { font-size: 21px; letter-spacing: -0.3px; line-height: 1.2; }
+        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .brand-mark {
+            width: 36px; height: 36px; border-radius: 8px; flex: 0 0 auto;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--primary); color: #fff;
+        }
+        .brand-mark svg { width: 19px; height: 19px; display: block; }
+        .brand h1 { font-size: 17px; font-weight: 700; line-height: 1.25; }
         .brand p { font-size: 12px; color: var(--text-3); margin-top: 2px; }
         .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-        /* ===== 统计卡 ===== */
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+        /* ===== 统计 ===== */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
         .stat-card {
-            display: flex; align-items: center; gap: 12px; padding: 16px 16px;
-            background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius);
-            box-shadow: var(--shadow-sm), inset 0 1px 0 #fff;
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            padding: 14px 16px; background: var(--surface);
+            border: 1px solid var(--line); border-radius: var(--radius);
         }
-        .stat-ico {
-            width: 40px; height: 40px; border-radius: 13px; flex: 0 0 auto;
-            display: flex; align-items: center; justify-content: center; font-size: 19px;
-            background: rgba(47, 111, 237, 0.08); border: 1px solid rgba(47, 111, 237, 0.12);
-        }
-        .stat-card.warn .stat-ico { background: rgba(180, 83, 9, 0.10); border-color: rgba(180, 83, 9, 0.18); }
-        .stat-card.danger .stat-ico { background: rgba(180, 35, 24, 0.09); border-color: rgba(180, 35, 24, 0.16); }
-        .stat-card.ok .stat-ico { background: rgba(15, 122, 69, 0.09); border-color: rgba(15, 122, 69, 0.15); }
-        .stat-card .num { font-size: 24px; font-weight: 750; line-height: 1.1; letter-spacing: -0.5px; }
+        .stat-card .num { font-size: 26px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+        .stat-card .lbl { font-size: 12px; color: var(--text-2); margin-top: 3px; }
+        .stat-card.ok .num { color: var(--ok); }
         .stat-card.warn .num { color: var(--warn); }
         .stat-card.danger .num { color: var(--danger); }
-        .stat-card.ok .num { color: var(--ok); }
-        .stat-card .lbl { font-size: 12px; color: var(--text-2); margin-top: 2px; }
 
         /* ===== 工具栏 ===== */
         .panel {
-            background: rgba(255, 255, 255, 0.42); border: 1px solid rgba(255, 255, 255, 0.65);
-            border-radius: 22px; padding: 14px; box-shadow: var(--shadow);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            background: var(--surface); border: 1px solid var(--line);
+            border-radius: var(--radius); padding: 14px;
         }
-        .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-        .search-wrap {
-            position: relative; flex: 1 1 220px; min-width: 160px;
+        .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .search-wrap { position: relative; flex: 1 1 220px; min-width: 170px; }
+        .search-ico {
+            position: absolute; left: 11px; top: 50%; width: 15px; height: 15px;
+            transform: translateY(-50%); color: var(--text-3); pointer-events: none;
         }
         .search-wrap input {
-            width: 100%; height: 38px; padding: 0 13px 0 35px; border-radius: 12px;
-            border: 1px solid var(--stroke); background: rgba(255, 255, 255, 0.78);
-            font-size: 13px; color: var(--text); outline: none; transition: all 0.2s;
-            box-shadow: inset 0 1px 0 #fff;
+            width: 100%; height: 36px; padding: 0 12px 0 33px; border-radius: 7px;
+            border: 1px solid var(--line-2); background: #fff;
+            font-size: 13px; color: var(--text); outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
-        .search-wrap input:focus { border-color: rgba(47, 111, 237, 0.5); box-shadow: 0 0 0 3.5px rgba(47, 111, 237, 0.11); background: #fff; }
-        .search-wrap::before { content: '🔍'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: 0.7; }
+        .search-wrap input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10); }
+        .search-wrap input::placeholder { color: var(--text-3); }
         .toolbar select {
-            height: 38px; padding: 0 30px 0 12px; border-radius: 12px; border: 1px solid var(--stroke);
-            background: rgba(255, 255, 255, 0.78); font-size: 12.5px; color: var(--text-2); font-weight: 600;
+            height: 36px; padding: 0 28px 0 10px; border-radius: 7px; border: 1px solid var(--line-2);
+            background-color: #fff; font-size: 12.5px; color: var(--text-2);
             outline: none; cursor: pointer; -webkit-appearance: none; appearance: none;
-            background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%), linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
-            background-position: calc(100% - 15px) 17px, calc(100% - 11px) 17px;
+            background-image: linear-gradient(45deg, transparent 50%, #8b929d 50%), linear-gradient(135deg, #8b929d 50%, transparent 50%);
+            background-position: calc(100% - 14px) 16px, calc(100% - 10px) 16px;
             background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
         }
-        .filter-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .toolbar select:focus { border-color: var(--primary); }
+        .filter-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; box-shadow: inset 0 -1px 0 var(--line); }
         .filter-btn {
-            height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--stroke);
-            background: rgba(255, 255, 255, 0.62); color: var(--text-2); font-size: 12px; font-weight: 600;
-            cursor: pointer; transition: all 0.2s; box-shadow: inset 0 1px 0 #fff;
+            height: 34px; padding: 0 10px; border: 0; background: none; border-radius: 0;
+            border-bottom: 2px solid transparent; font-size: 13px; color: var(--text-2);
+            font-weight: 500; cursor: pointer; transition: color 0.15s, border-color 0.15s;
         }
-        .filter-btn:hover { border-color: rgba(47, 111, 237, 0.3); color: var(--primary); }
-        .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(47, 111, 237, 0.26); }
+        .filter-btn:hover { color: var(--text); }
+        .filter-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
         .toolbar-spacer { flex: 1; }
         .filter-spacer { flex: 1; }
         .online-info { font-size: 11.5px; color: var(--text-3); white-space: nowrap; }
@@ -172,51 +153,43 @@
         /* ===== 到期提醒横幅 ===== */
         .alert-banner {
             display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-            margin-bottom: 14px; padding: 11px 14px; border-radius: 16px;
-            font-size: 13px; font-weight: 600; line-height: 1.5;
-            border: 1px solid transparent;
-            box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            margin-bottom: 12px; padding: 10px 12px; border-radius: 7px;
+            font-size: 13px; line-height: 1.5; border: 1px solid transparent; border-left-width: 4px;
         }
-        .alert-banner.warn { background: rgba(180, 83, 9, 0.09); border-color: rgba(180, 83, 9, 0.24); color: #7c3a06; }
-        .alert-banner.danger { background: rgba(180, 35, 24, 0.08); border-color: rgba(180, 35, 24, 0.24); color: var(--danger); }
-        .alert-banner .ab-icon { flex: 0 0 auto; font-size: 16px; line-height: 1; }
+        .alert-banner.warn { background: #fffaf1; border-color: #f1d9b5; border-left-color: #d97706; color: #7a4a0a; }
+        .alert-banner.danger { background: #fef5f4; border-color: #f0cfcb; border-left-color: #c0392b; color: #8f2a1f; }
         .alert-banner .ab-text { flex: 1 1 240px; min-width: 0; }
-        .alert-banner .ab-text b { font-weight: 750; }
+        .alert-banner .ab-text b { font-weight: 600; }
         .alert-banner .ab-actions { display: flex; gap: 6px; flex-wrap: wrap; }
         .alert-banner .ab-btn {
-            height: 28px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
-            border: 1px solid currentColor; background: rgba(255, 255, 255, 0.74); color: inherit;
-            cursor: pointer; font-family: var(--font); transition: background 0.2s;
+            height: 28px; padding: 0 10px; border-radius: 6px; font-size: 12px; font-weight: 500;
+            border: 1px solid rgba(0, 0, 0, 0.16); background: #fff; color: inherit; cursor: pointer;
+            font-family: inherit;
         }
-        .alert-banner .ab-btn:hover { background: #fff; }
+        .alert-banner .ab-btn:hover { background: rgba(0, 0, 0, 0.035); }
 
         /* ===== 站点卡片 ===== */
         .sites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
         .site-card {
-            position: relative; padding: 15px 15px 13px;
-            background: var(--glass-strong); border: 1px solid var(--glass-border);
-            border-radius: 18px; box-shadow: var(--shadow-sm), inset 0 1px 0 #fff;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            position: relative; padding: 14px 14px 12px;
+            background: var(--surface); border: 1px solid var(--line);
+            border-radius: var(--radius);
             display: flex; flex-direction: column; min-width: 0;
         }
-        .site-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(24, 38, 68, 0.10), inset 0 1px 0 #fff; }
-        .site-card.st-expired { border-color: rgba(180, 35, 24, 0.28); }
-        .site-card.st-soon { border-color: rgba(180, 83, 9, 0.26); }
+        .site-card.st-expired { border-left: 3px solid var(--danger); }
+        .site-card.st-soon { border-left: 3px solid #d97706; }
         .site-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-        .site-name { font-size: 15.5px; font-weight: 700; line-height: 1.35; word-break: break-word; letter-spacing: -0.1px; }
+        .site-name { font-size: 15px; font-weight: 600; line-height: 1.4; word-break: break-word; }
         .site-badge {
-            flex: 0 0 auto; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-            border: 1px solid transparent;
+            flex: 0 0 auto; font-size: 11px; font-weight: 600; padding: 2px 7px;
+            border-radius: 4px; white-space: nowrap;
         }
-        .st-ok .site-badge, .site-badge.st-ok { background: rgba(15, 122, 69, 0.09); color: var(--ok); border-color: rgba(15, 122, 69, 0.14); }
-        .st-soon .site-badge, .site-badge.st-soon { background: rgba(180, 83, 9, 0.11); color: var(--warn); border-color: rgba(180, 83, 9, 0.18); }
-        .st-expired .site-badge, .site-badge.st-expired { background: rgba(180, 35, 24, 0.10); color: var(--danger); border-color: rgba(180, 35, 24, 0.18); }
-        .st-none .site-badge, .site-badge.st-none { background: rgba(120, 130, 145, 0.12); color: var(--text-2); }
-        .site-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; font-size: 12px; color: var(--text-2); }
-        .type-tag {
-            font-size: 10.5px; font-weight: 600; color: var(--text-2); background: rgba(47, 111, 237, 0.07);
-            border: 1px solid rgba(47, 111, 237, 0.12); padding: 1px 7px; border-radius: 999px;
-        }
+        .st-ok .site-badge, .site-badge.st-ok { background: #edf7f1; color: var(--ok); }
+        .st-soon .site-badge, .site-badge.st-soon { background: #fdf3e3; color: var(--warn); }
+        .st-expired .site-badge, .site-badge.st-expired { background: #fbecea; color: var(--danger); }
+        .st-none .site-badge, .site-badge.st-none { background: #f0f1f4; color: var(--text-2); }
+        .site-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: 12px; color: var(--text-2); }
+        .type-tag { font-size: 11px; color: var(--text-2); background: #f2f3f6; padding: 1px 6px; border-radius: 4px; }
         .site-url {
             display: inline-block; margin-top: 7px; font-size: 12px; color: var(--primary);
             text-decoration: none; word-break: break-all; line-height: 1.45;
@@ -224,79 +197,77 @@
         .site-url:hover { text-decoration: underline; }
         .site-url.empty { color: var(--text-3); }
         .expire-box {
-            margin-top: 11px; padding: 10px 12px; border-radius: 13px;
-            background: rgba(47, 111, 237, 0.045); border: 1px solid rgba(47, 111, 237, 0.10);
+            margin-top: 10px; padding: 9px 10px; border-radius: 6px;
+            background: #f8f9fb; border: 1px solid #eef0f3;
         }
-        .st-soon .expire-box { background: rgba(180, 83, 9, 0.055); border-color: rgba(180, 83, 9, 0.16); }
-        .st-expired .expire-box { background: rgba(180, 35, 24, 0.05); border-color: rgba(180, 35, 24, 0.15); }
+        .st-soon .expire-box { background: #fdfaf3; border-color: #f3e6cd; }
+        .st-expired .expire-box { background: #fdf7f6; border-color: #f3dbd7; }
         .expire-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-        .expire-date { font-size: 14.5px; font-weight: 700; letter-spacing: 0.2px; font-variant-numeric: tabular-nums; }
-        .expire-date small { font-size: 11px; font-weight: 500; color: var(--text-3); margin-right: 4px; }
-        .expire-left { font-size: 12px; font-weight: 700; color: var(--primary); }
+        .expire-date { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .expire-date small { font-size: 11px; font-weight: 400; color: var(--text-3); margin-right: 5px; }
+        .expire-left { font-size: 12px; font-weight: 600; color: var(--primary); }
         .st-soon .expire-left { color: var(--warn); }
         .st-expired .expire-left { color: var(--danger); }
-        .progress-track { height: 5px; border-radius: 999px; background: rgba(24, 38, 68, 0.08); margin-top: 8px; overflow: hidden; }
-        .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #5a9bf7, #2f6fed); transition: width 0.4s ease; }
-        .st-soon .progress-fill { background: linear-gradient(90deg, #e0a03c, #b45309); }
-        .st-expired .progress-fill { background: linear-gradient(90deg, #e07a6e, #b42318); }
+        .progress-track { height: 4px; border-radius: 2px; background: #e6e9ee; margin-top: 8px; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 2px; background: var(--primary); transition: width 0.3s ease; }
+        .st-soon .progress-fill { background: #d97706; }
+        .st-expired .progress-fill { background: var(--danger); }
         .site-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 9px; font-size: 11.5px; color: var(--text-2); line-height: 1.5; }
         .site-meta b { font-weight: 600; color: var(--text); }
         .site-note {
-            margin-top: 7px; font-size: 11.5px; color: var(--text-2); line-height: 1.55;
-            background: rgba(24, 38, 68, 0.035); border-radius: 10px; padding: 6px 9px;
-            white-space: pre-wrap; word-break: break-word;
+            margin-top: 8px; font-size: 12px; color: var(--text-2); line-height: 1.55;
+            background: #f8f9fb; border-left: 2px solid #d3d8e0; border-radius: 0 4px 4px 0;
+            padding: 5px 8px; white-space: pre-wrap; word-break: break-word;
         }
-        .online-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--text-3); }
-        .online-pill i { width: 7px; height: 7px; border-radius: 50%; background: #b0bac6; display: inline-block; }
-        .online-pill.on { color: var(--ok); } .online-pill.on i { background: #18a05a; box-shadow: 0 0 0 3px rgba(24, 160, 90, 0.13); }
-        .online-pill.off { color: var(--warn); } .online-pill.off i { background: #e08a2e; }
+        .online-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: var(--text-3); }
+        .online-pill i { width: 6px; height: 6px; border-radius: 50%; background: #b0b7c2; display: inline-block; }
+        .online-pill.on { color: var(--ok); } .online-pill.on i { background: #16a34a; }
+        .online-pill.off { color: var(--warn); } .online-pill.off i { background: #d97706; }
         .site-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 11px; }
         .site-actions .btn { flex: 1; min-width: 0; }
         .site-actions .btn-del { flex: 0 0 auto; }
-        .empty-state { grid-column: 1 / -1; text-align: center; padding: 52px 16px; color: var(--text-3); font-size: 13.5px; }
-        .empty-state .icon { display: block; font-size: 38px; margin-bottom: 10px; }
+        .empty-state { grid-column: 1 / -1; text-align: center; padding: 48px 16px; color: var(--text-3); font-size: 13px; }
         .footer-note { text-align: center; font-size: 11.5px; color: var(--text-3); margin-top: 16px; line-height: 1.6; }
 
         /* ===== 弹窗 ===== */
         .overlay {
             position: fixed; inset: 0; z-index: 1500; padding: 20px;
-            background: rgba(20, 32, 54, 0.34); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            background: rgba(17, 24, 39, 0.45);
             display: flex; align-items: center; justify-content: center; overflow-y: auto;
         }
         .modal {
             width: 100%; max-width: 480px; max-height: calc(100vh - 40px); overflow-y: auto;
-            background: rgba(255, 255, 255, 0.96); border: 1px solid rgba(255, 255, 255, 0.9);
-            border-radius: 22px; padding: 20px; box-shadow: 0 30px 70px rgba(24, 38, 68, 0.24);
-            animation: modalIn 0.22s ease;
+            background: #fff; border: 1px solid var(--line);
+            border-radius: 10px; padding: 20px; box-shadow: 0 12px 32px rgba(16, 24, 40, 0.18);
         }
-        @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
-        .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-        .modal-title { font-size: 17px; font-weight: 700; }
+        .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+        .modal-title { font-size: 16px; font-weight: 600; }
         .icon-btn {
-            width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--stroke);
-            background: rgba(24, 38, 68, 0.04); color: var(--text-2); font-size: 14px; cursor: pointer;
+            width: 28px; height: 28px; border-radius: 6px; border: 1px solid transparent;
+            background: transparent; color: var(--text-2); font-size: 13px; cursor: pointer; line-height: 1;
         }
-        .icon-btn:hover { background: rgba(24, 38, 68, 0.08); }
-        .field { margin-bottom: 11px; }
-        .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 5px; }
+        .icon-btn:hover { background: #f2f3f6; color: var(--text); }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-2); margin-bottom: 5px; }
         .req { color: var(--danger); }
         .field input, .field select {
-            width: 100%; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--stroke);
-            background: #fff; font-size: 13.5px; color: var(--text); outline: none; transition: all 0.2s;
+            width: 100%; height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line-2);
+            background: #fff; font-size: 13.5px; color: var(--text); outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
-        .field input:focus, .field select:focus { border-color: rgba(47, 111, 237, 0.55); box-shadow: 0 0 0 3.5px rgba(47, 111, 237, 0.11); }
+        .field input:focus, .field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10); }
         .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .modal-actions { display: flex; gap: 9px; margin-top: 6px; }
-        .modal-actions .btn { flex: 1; height: 42px; }
-        .modal-tip { font-size: 11.5px; color: var(--text-3); line-height: 1.55; margin-top: 8px; }
+        .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+        .modal-actions .btn { flex: 1; height: 40px; }
+        .modal-tip { font-size: 11.5px; color: var(--text-3); line-height: 1.6; margin-top: 10px; }
 
         /* ===== Toast ===== */
         .toast {
-            position: fixed; top: 22px; left: 50%; transform: translateX(-50%) translateY(-24px);
-            background: rgba(28, 38, 54, 0.92); color: #fff; padding: 10px 20px; border-radius: 999px;
-            font-size: 13px; font-weight: 600; z-index: 3000; opacity: 0; pointer-events: none;
-            transition: all 0.3s ease; box-shadow: 0 10px 26px rgba(24, 38, 68, 0.22); max-width: calc(100vw - 32px);
-            text-align: center;
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-16px);
+            background: #1f2329; color: #fff; padding: 9px 16px; border-radius: 6px;
+            font-size: 13px; z-index: 3000; opacity: 0; pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            max-width: calc(100vw - 32px); text-align: center;
         }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -305,27 +276,29 @@
             .stats-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 640px) {
-            .app { padding: 16px 12px 0; }
-            .brand h1 { font-size: 18px; }
-            .brand-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 13px; }
-            .top-actions .btn { height: 34px; padding: 0 11px; font-size: 12px; }
+            .app { padding: 0 12px; }
+            .topbar { margin: 0 -12px 14px; padding: 12px; }
+            .brand h1 { font-size: 16px; }
+            .brand-mark { width: 32px; height: 32px; border-radius: 7px; }
+            .brand p { font-size: 11px; }
+            .top-actions .btn { height: 32px; padding: 0 10px; font-size: 12px; }
             .stats-grid { gap: 8px; }
-            .stat-card { padding: 11px 12px; gap: 9px; border-radius: 16px; }
-            .stat-ico { width: 34px; height: 34px; font-size: 16px; border-radius: 11px; }
-            .stat-card .num { font-size: 21px; }
+            .stat-card { padding: 11px 12px; }
+            .stat-card .num { font-size: 22px; }
             .stat-card .lbl { font-size: 11px; }
-            .panel { padding: 11px; border-radius: 18px; }
-            .alert-banner { padding: 10px 12px; font-size: 12.5px; border-radius: 14px; }
+            .panel { padding: 11px; }
+            .alert-banner { padding: 9px 10px; font-size: 12.5px; }
             .online-info { flex: 1 1 100%; white-space: normal; }
+            .filter-row { gap: 10px; }
             .sites-grid { grid-template-columns: 1fr; gap: 10px; }
             .toolbar select { flex: 1 1 100%; width: 100%; }
-            .toolbar .btn { flex: 1 1 calc(50% - 4px); height: 36px; }
+            .toolbar .btn { flex: 1 1 calc(50% - 4px); height: 34px; }
             .toolbar-spacer { display: none; }
             .overlay { padding: 12px; align-items: flex-end; }
-            .modal { border-radius: 22px 22px 16px 16px; max-height: 92vh; padding: 18px 16px; }
+            .modal { border-radius: 12px 12px 0 0; max-height: 92vh; padding: 16px; }
             .row2 { grid-template-columns: 1fr; gap: 0; }
-            .field input, .field select { height: 42px; font-size: 14px; }
-            .site-actions .btn { height: 36px; }
+            .field input, .field select { height: 40px; font-size: 14px; }
+            .site-actions .btn { height: 34px; }
         }
     </style>
 </head>
@@ -334,7 +307,6 @@
 <!-- 登录 -->
 <div id="loginOverlay" class="login-overlay">
     <div class="login-card">
-        <div class="login-icon">🗂️</div>
         <h1>站点主控</h1>
         <p class="login-sub">已售站点台账 · 到期提醒</p>
         <form onsubmit="return doLogin(event)">
@@ -349,14 +321,16 @@
 <div id="app" class="app hidden">
     <header class="topbar">
         <div class="brand">
-            <div class="brand-icon">🗂️</div>
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </span>
             <div>
                 <h1>站点主控</h1>
                 <p>已售站点台账 · 仅做管理与到期提醒，不接入接码服务</p>
             </div>
         </div>
         <div class="top-actions">
-            <button type="button" class="btn btn-ghost btn-sm" onclick="openSettings()">⚙️ 设置</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="openSettings()">设置</button>
             <button type="button" class="btn btn-ghost btn-sm" onclick="doLogout()">退出登录</button>
         </div>
     </header>
@@ -365,26 +339,23 @@
 
     <section class="stats-grid">
         <div class="stat-card">
-            <div class="stat-ico">🌐</div>
-            <div><div class="num" id="statTotal">0</div><div class="lbl">站点总数</div></div>
+            <div class="num" id="statTotal">0</div><div class="lbl">站点总数</div>
         </div>
         <div class="stat-card ok">
-            <div class="stat-ico">✅</div>
-            <div><div class="num" id="statOk">0</div><div class="lbl">正常</div></div>
+            <div class="num" id="statOk">0</div><div class="lbl">正常</div>
         </div>
         <div class="stat-card warn">
-            <div class="stat-ico">⏳</div>
-            <div><div class="num" id="statSoon">0</div><div class="lbl">7 天内到期</div></div>
+            <div class="num" id="statSoon">0</div><div class="lbl">7 天内到期</div>
         </div>
         <div class="stat-card danger">
-            <div class="stat-ico">⚠️</div>
-            <div><div class="num" id="statExpired">0</div><div class="lbl">已过期</div></div>
+            <div class="num" id="statExpired">0</div><div class="lbl">已过期</div>
         </div>
     </section>
 
     <section class="panel">
         <div class="toolbar">
             <div class="search-wrap">
+                <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
                 <input type="text" id="searchInput" placeholder="搜索站点名 / 买家 / 域名 / 备注" oninput="renderSites()">
             </div>
             <select id="sortSelect" onchange="renderSites()" title="排序方式">
@@ -397,10 +368,10 @@
                 <option value="">全部类型</option>
             </select>
             <div class="toolbar-spacer"></div>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="refreshSites()">↻ 刷新</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="checkBtn" onclick="checkOnline()">📡 检测在线</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="exportCsv()">⬇ 导出 CSV</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEditor()">＋ 添加站点</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="refreshSites()">刷新</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="checkBtn" onclick="checkOnline()">检测在线</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="exportCsv()">导出 CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openEditor()">+ 添加站点</button>
         </div>
         <div class="filter-row" id="filterRow" style="margin-bottom:12px;">
             <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter('all')">全部</button>
@@ -411,18 +382,18 @@
             <span class="online-info" id="onlineInfo"></span>
         </div>
         <div class="sites-grid" id="sitesGrid">
-            <div class="empty-state"><span class="icon">🗂️</span>正在加载站点台账…</div>
+            <div class="empty-state">正在加载站点台账…</div>
         </div>
     </section>
     <div class="footer-note">数据保存在你自己的云端 D1，仅管理台账使用 · 到期状态按本地日期自动计算</div>
 </div>
 
 <!-- 添加 / 编辑弹窗 -->
-<div id="editorOverlay" class="overlay hidden" onclick="if(event.target===this)closeEditor()">
+<div id="editorOverlay" class="overlay hidden">
     <div class="modal">
         <div class="modal-head">
             <div class="modal-title" id="editorTitle">添加站点</div>
-            <button type="button" class="icon-btn" onclick="closeEditor()">✕</button>
+            <button type="button" class="icon-btn" onclick="requestCloseEditor()" title="关闭" aria-label="关闭">✕</button>
         </div>
         <input type="hidden" id="editId">
         <div class="field">
@@ -462,19 +433,19 @@
             <input type="text" id="fNote" maxlength="300" placeholder="售价、续费情况、联系方式等">
         </div>
         <div class="modal-actions">
-            <button type="button" class="btn btn-ghost" onclick="closeEditor()">取消</button>
+            <button type="button" class="btn btn-ghost" onclick="requestCloseEditor()">取消</button>
             <button type="button" class="btn btn-primary" id="saveSiteBtn" onclick="submitSite()">保存站点</button>
         </div>
-        <div class="modal-tip">到期日期用于台账提醒和自动标记状态，不会影响该站点本身的运行。</div>
+        <div class="modal-tip">到期日期只用于台账提醒和状态标记，不影响该站点本身运行。点击窗口外不会关闭；已填内容未保存时关闭会先确认。</div>
     </div>
 </div>
 
 <!-- 设置弹窗 -->
-<div id="settingsOverlay" class="overlay hidden" onclick="if(event.target===this)closeSettings()">
+<div id="settingsOverlay" class="overlay hidden">
     <div class="modal" style="max-width:400px;">
         <div class="modal-head">
-            <div class="modal-title">⚙️ 设置</div>
-            <button type="button" class="icon-btn" onclick="closeSettings()">✕</button>
+            <div class="modal-title">修改登录密码</div>
+            <button type="button" class="icon-btn" onclick="closeSettings()" title="关闭" aria-label="关闭">✕</button>
         </div>
         <div class="field">
             <label>当前密码</label>
@@ -509,6 +480,7 @@
     let onlineMap = {};
     let onlineCheckedAt = 0;
     let currentFilter = 'all';
+    let editorSnapshot = '';
 
     const $ = (id) => document.getElementById(id);
 
@@ -631,7 +603,7 @@
             $('loginPassword').value = '';
             showApp();
             await loadSites();
-            showToast('欢迎回来 👋');
+            showToast('登录成功');
         } catch (err) {
             errEl.textContent = err.message || '登录失败';
         } finally {
@@ -651,7 +623,7 @@
     // ===== 读取与渲染 =====
     async function loadSites(showMsg) {
         const grid = $('sitesGrid');
-        if (!sites.length) grid.innerHTML = '<div class="empty-state"><span class="icon">🗂️</span>正在加载站点台账…</div>';
+        if (!sites.length) grid.innerHTML = '<div class="empty-state">正在加载站点台账…</div>';
         try {
             const data = await api('listSites');
             sites = Array.isArray(data.sites) ? data.sites : [];
@@ -661,9 +633,9 @@
             renderSites();
             if (showMsg) showToast('已刷新');
         } catch (e) {
-            if (token) showToast('⚠️ ' + e.message);
+            if (token) showToast(e.message, 3000);
             if (!sites.length && token) {
-                grid.innerHTML = '<div class="empty-state"><span class="icon">⚠️</span>读取失败：' + esc(e.message) + '</div>';
+                grid.innerHTML = '<div class="empty-state">读取失败：' + esc(e.message) + '</div>';
             }
         }
     }
@@ -733,8 +705,7 @@
             btns.push('<button type="button" class="ab-btn" onclick="jumpFilter(\'soon\')">查看即将到期</button>');
         }
         el.className = 'alert-banner ' + (expired ? 'danger' : 'warn');
-        el.innerHTML = '<span class="ab-icon">' + (expired ? '⚠️' : '⏳') + '</span>' +
-            '<span class="ab-text">' + parts.join('；') + '</span>' +
+        el.innerHTML = '<span class="ab-text">' + parts.join('；') + '</span>' +
             '<span class="ab-actions">' + btns.join('') + '</span>';
     }
 
@@ -771,9 +742,9 @@
         list = sortSites(list);
         if (!list.length) {
             if (!sites.length) {
-                grid.innerHTML = '<div class="empty-state"><span class="icon">🗂️</span>还没有站点记录，点右上角「＋ 添加站点」开始记台账</div>';
+                grid.innerHTML = '<div class="empty-state">还没有站点记录，点右上角「+ 添加站点」开始记台账</div>';
             } else {
-                grid.innerHTML = '<div class="empty-state"><span class="icon">🔍</span>没有符合条件的站点</div>';
+                grid.innerHTML = '<div class="empty-state">没有符合条件的站点</div>';
             }
             return;
         }
@@ -789,13 +760,13 @@
                 else onlineHtml = '<span class="online-pill off" title="' + esc(checkedTip) + '"><i></i>' + (online.status ? '异常 HTTP ' + online.status : '无法访问') + '</span>';
             }
             const urlHtml = s.url
-                ? '<a class="site-url" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">🔗 ' + esc(s.url.replace(/^https?:\/\//i, '')) + '</a>'
+                ? '<a class="site-url" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.url.replace(/^https?:\/\//i, '')) + '</a>'
                 : '<span class="site-url empty">未填写访问地址</span>';
-            const buyerHtml = s.buyer ? '<span>👤 ' + esc(s.buyer) + '</span>' : '';
+            const buyerHtml = s.buyer ? '<span>买家：' + esc(s.buyer) + '</span>' : '';
             const startLabel = s.startDate ? '<span>开通：<b>' + esc(s.startDate) + '</b></span>' : '';
             const progressHtml = (pct !== null) ? '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' : '';
             const leftText = d === null ? '未填到期' : (d < 0 ? ('已过期 ' + Math.abs(d) + ' 天') : (d === 0 ? '今天到期' : '剩 ' + d + ' 天'));
-            const noteHtml = s.note ? '<div class="site-note">📝 ' + esc(s.note) + '</div>' : '';
+            const noteHtml = s.note ? '<div class="site-note">' + esc(s.note) + '</div>' : '';
             return '' +
                 '<article class="site-card ' + st.cls + '">' +
                     '<div class="site-top">' +
@@ -818,7 +789,7 @@
                     '<div class="site-meta">' + startLabel + '<span>更新：<b>' + esc(fmtUpdated(s.updatedAt)) + '</b></span></div>' +
                     noteHtml +
                     '<div class="site-actions">' +
-                        '<button type="button" class="btn btn-ghost btn-sm" onclick="quickRenew(\'' + esc(s.id) + '\',30)">＋续 30 天</button>' +
+                        '<button type="button" class="btn btn-ghost btn-sm" onclick="quickRenew(\'' + esc(s.id) + '\',30)">续 30 天</button>' +
                         '<button type="button" class="btn btn-ghost btn-sm" onclick="openEditor(\'' + esc(s.id) + '\')">编辑</button>' +
                         '<button type="button" class="btn btn-danger-ghost btn-sm btn-del" onclick="removeSite(\'' + esc(s.id) + '\')">删除</button>' +
                     '</div>' +
@@ -833,6 +804,12 @@
     }
 
     // ===== 添加 / 编辑 =====
+    function editorFormState() {
+        return JSON.stringify([
+            $('editId').value, $('fName').value, $('fBuyer').value, $('fType').value,
+            $('fUrl').value, $('fStart').value, $('fExpire').value, $('fNote').value
+        ]);
+    }
     window.openEditor = function (id) {
         const site = id ? sites.find(s => s.id === id) : null;
         $('editorTitle').textContent = site ? '编辑站点' : '添加站点';
@@ -851,6 +828,7 @@
         $('fStart').value = site ? (site.startDate || '') : todayStr();
         $('fExpire').value = site ? (site.expireDate || '') : addDays(todayStr(), 30);
         $('fNote').value = site ? (site.note || '') : '';
+        editorSnapshot = editorFormState();
         $('editorOverlay').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         setTimeout(() => { try { $('fName').focus(); } catch (e) {} }, 80);
@@ -858,6 +836,12 @@
     window.closeEditor = function () {
         $('editorOverlay').classList.add('hidden');
         document.body.style.overflow = '';
+        editorSnapshot = '';
+    };
+    // 点窗口外不关闭；点「取消 / ✕」或按 ESC 时，若填写过内容先确认，避免误触丢失
+    window.requestCloseEditor = function () {
+        if (editorFormState() !== editorSnapshot && !confirm('填写的内容还没有保存，确定要关闭吗？')) return;
+        window.closeEditor();
     };
 
     window.submitSite = async function () {
@@ -889,7 +873,7 @@
             renderSites();
             showToast(payload.id ? '已保存修改' : '已添加站点');
         } catch (e) {
-            showToast('⚠️ ' + e.message, 3000);
+            showToast(e.message, 3000);
         } finally {
             btn.disabled = false; btn.textContent = '保存站点';
         }
@@ -903,9 +887,9 @@
             const idx = sites.findIndex(s => s.id === id);
             if (idx >= 0 && data.site) sites[idx] = data.site;
             renderSites();
-            showToast('✅ 已续费 ' + days + ' 天，新到期日 ' + (data.site ? data.site.expireDate : ''));
+            showToast('已续期 ' + days + ' 天，新到期日 ' + (data.site ? data.site.expireDate : ''));
         } catch (e) {
-            showToast('⚠️ 续期失败：' + e.message, 3000);
+            showToast('续期失败：' + e.message, 3000);
         }
     };
 
@@ -921,7 +905,7 @@
             renderSites();
             showToast('已删除台账记录');
         } catch (e) {
-            showToast('⚠️ 删除失败：' + e.message, 3000);
+            showToast('删除失败：' + e.message, 3000);
         }
     };
 
@@ -937,11 +921,11 @@
             renderSites();
             const ids = Object.keys(onlineMap);
             const onCount = ids.filter(k => onlineMap[k].online).length;
-            showToast('📡 检测完成：' + onCount + ' / ' + ids.length + ' 个可访问');
+            showToast('检测完成：' + onCount + ' / ' + ids.length + ' 个可访问');
         } catch (e) {
-            showToast('⚠️ 检测失败：' + e.message, 3000);
+            showToast('检测失败：' + e.message, 3000);
         } finally {
-            btn.disabled = false; btn.textContent = '📡 检测在线';
+            btn.disabled = false; btn.textContent = '检测在线';
         }
     };
 
@@ -1000,18 +984,18 @@
                 try { localStorage.setItem(TOKEN_KEY, token); } catch (e2) {}
             }
             closeSettings();
-            showToast('✅ 登录密码已修改，其他设备需重新登录', 3200);
+            showToast('登录密码已修改，其他设备需重新登录', 3200);
         } catch (e) {
-            showToast('⚠️ ' + e.message, 3000);
+            showToast(e.message, 3000);
         } finally {
             btn.disabled = false; btn.textContent = '修改密码';
         }
     };
 
-    // ESC 关闭弹窗
+    // ESC 关闭弹窗（编辑弹窗有未保存内容时先确认）
     document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
-        if (!$('editorOverlay').classList.contains('hidden')) window.closeEditor();
+        if (!$('editorOverlay').classList.contains('hidden')) window.requestCloseEditor();
         else if (!$('settingsOverlay').classList.contains('hidden')) window.closeSettings();
     });
 

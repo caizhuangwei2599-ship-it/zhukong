@@ -1,0 +1,21 @@
+-- 站点主控 · 数据库结构（Cloudflare D1）
+-- 在 Cloudflare 控制台 → 存储和数据库 → D1 里新建数据库后，把这份 SQL 粘到控制台执行即可。
+-- 说明：后端首次请求也会自动建表，这里保留一份方便手动初始化。
+
+CREATE TABLE IF NOT EXISTS hub_sites (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  buyer TEXT DEFAULT '',
+  site_type TEXT DEFAULT '',
+  url TEXT DEFAULT '',
+  start_date TEXT DEFAULT '',
+  expire_date TEXT DEFAULT '',
+  note TEXT DEFAULT '',
+  created_at INTEGER,
+  updated_at INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS hub_kv (
+  key TEXT PRIMARY KEY,
+  value TEXT
+);
